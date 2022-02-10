@@ -66,7 +66,7 @@ LinkStats ... molecule-data [OPTIONS] FILE
 Options:
   --help  Show help message and exit.
 ```
-Command to read in molecule data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled molecule data (possibly combining with `sam-data`), to re-generate histograms and/or plots.
+Command to read in molecule data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled molecule data (possibly combining with `sam-data`), to re-generate histograms and/or plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... molecule-data [OPTIONS] file1 ... molecule-data [OPTIONS] file2 ...`
 
 ## coverage-data
 ```
@@ -79,5 +79,17 @@ LinkStats ... coverage-data [OPTIONS] FILE
 Options:
   --help  Show help message and exit.
 ```
-Command to read in coverage data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled coverage data (possibly combining with `sam-data`), to re-generate histograms and/or plots.
+Command to read in coverage data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled coverage data (possibly combining with `sam-data`), to re-generate histograms and/or plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... coverage-data [OPTIONS] file1 ... coverage-data [OPTIONS] file2 ...`
 
+## cov-gap-hist-data
+```
+LinkStats ... cov-gap-hist-data [OPTIONS] FILE
+
+  Read in coverage gap histogram data from a CSV FILE.
+
+  Use to re-generate or create combined plots.
+
+Options:
+  --help  Show help message and exit.
+```
+Command to read in coverage histogram data from a CSV file (generated with the `save-csvs` command). Use to read in previously processed coverage histogram data (possibly combining with `sam-data` and/or `coverage-data`), to re-generate plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... cov-gap-hist-data [OPTIONS] file1 ... cov-gap-hist-data [OPTIONS] file2 ...` 
