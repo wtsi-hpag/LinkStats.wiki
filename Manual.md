@@ -49,3 +49,7 @@ Options:
   --help                   Show help message and exit.
 ```
 ### Options
+`-r, --reference` Sets or overrides the path to a FASTA reference for CRAM decoding. <br />
+`-n, --name` Sets the sample name for all data from this PATH. Overrides any names from `SM:Z` or `RG:Z` tags. <br />
+`--mi / --no-mi` Group reads into molecules by `MI:i` as well as `BX:Z` tags (defaults to false). <br />
+`-t, --threshold` Maximum allowed distance (in bases) between read alignments grouped into the same molecule. Groupings with gaps larger than this threshold will be broken into multiple molecules (defaults to 50000 bp).
