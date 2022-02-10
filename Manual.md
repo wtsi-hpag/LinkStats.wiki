@@ -105,4 +105,29 @@ LinkStats ... cov-gap-hist-data [OPTIONS] FILE
 Options:
   --help  Show help message and exit.
 ```
-Command to read in coverage histogram data from a CSV file (generated with the `save-csvs` command). Use to read in previously processed coverage histogram data (possibly combining with `sam-data` and/or `coverage-data`), to re-generate plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... cov-gap-hist-data [OPTIONS] file1 ... cov-gap-hist-data [OPTIONS] file2 ...` 
+Command to read in coverage histogram data from a CSV file (generated with the `save-csvs` command). Use to read in previously processed coverage histogram data (possibly combining with `sam-data` and/or `coverage-data`), to re-generate plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... cov-gap-hist-data [OPTIONS] file1 ... cov-gap-hist-data [OPTIONS] file2 ...`
+
+## save-csvs
+```
+LinkStats ... save-csvs [OPTIONS] PREFIX
+
+  Saves summary, molecule or histogram data to CSV files at PREFIX_.
+
+  By default, only summary data is saved.
+
+Options:
+  --summ / --no-summ          Save summary data table. Default=True.
+  --mol / --no-mol            Save molecule data table. Default=False.
+  --cov / --no-cov            Save coverage data table. Default=False.
+  --mol-hist / --no-mol-hist  Save molecular-length histogram data table.
+                              Default=False.
+  --cov-hist / --no-cov-hist  Save coverage-gap histogram data table.
+                              Default=False.
+  --help                      Show help message and exit.
+```
+Command to save data to CSV file(s), prepended with a given PREFIX_ (can include a relative path e.g. **../dir1/dir2/prefix**).
+### Options
+`--summ / --no-summ` Save summary QV data (defaults to true). Only possible if at least one `sam-data` command is given. <br />
+`--mol / --no-mol` Save molecule data (defaults to false). Can be re-read by the `molecule-data` command. Only possible if at least one `sam-data` or `molecule-data` command is given. <br />
+`--cov / --no-cov` Save coverage gap data (defaults to false). Can be re-read by the `coverage-data` command. Only possible if at least one `sam-data` or `coverage-data` command is given. <br />
+ 
