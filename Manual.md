@@ -20,8 +20,8 @@ Commands:
   save-plots         Generates plots from any histogram data and saves them at PREFIX_.
 ```
 ## Main Options
-`-t, --threads` Maximum number of computational threads to use (defaults to 4). <br />
-`-m, --min_reads` Minimum number of reads for a barcode grouping to be classified as a molecule. Multiple values are allowed, resulting in multiple molecule definitions / classifications, which will be reflected in the downstream statistics (defaults to 1, 3, 5, and 10).
+* `-t, --threads` Maximum number of computational threads to use (defaults to 4).
+* `-m, --min_reads` Minimum number of reads for a barcode grouping to be classified as a molecule. Multiple values are allowed, resulting in multiple molecule definitions / classifications, which will be reflected in the downstream statistics (defaults to 1, 3, 5, and 10).
 ### Example
 ```bash
 > LinkStats -t 16 -m 5 -m 10 COMMAND1 [ARGS]... [COMMAND2 [ARGS]...] ...
@@ -50,10 +50,15 @@ Options:
 ```
 Command to read a SAM alignment data source. Data must be coordinate sorted and the alignments must carry barcodes as `BX:Z` tags. The command can be issued multiple times to read multiple sources e.g. `LinkStats ... sam-data [OPTIONS] file1.cram ... sam-data [OPTIONS] file2.bam ...`. Set `-` as the PATH to read from `<stdin>` e.g. `samtools view -u file.cram | LinkStats ... sam-data [OPTIONS] - ...`  
 ### Options
-`-r, --reference` Sets or overrides the path to a FASTA reference for CRAM decoding. <br />
-`-n, --name` Sets the sample name for all data from this PATH. Overrides any names from `SM:Z` or `RG:Z` tags. <br />
-`--mi / --no-mi` Group reads into molecules by `MI:i` as well as `BX:Z` tags (defaults to false). <br />
-`-t, --threshold` Maximum allowed distance (in bases) between read alignments grouped into the same molecule. Groupings with gaps larger than this threshold will be broken into multiple molecules (defaults to 50000 bp).
+* `-r, --reference` Sets or overrides the path to a FASTA reference for CRAM decoding.
+* `-n, --name` Sets the sample name for all data from this PATH. Overrides any names from `SM:Z` or `RG:Z` tags.
+* `--mi / --no-mi` Group reads into molecules by `MI:i` as well as `BX:Z` tags (defaults to false).
+* `-t, --threshold` Maximum allowed distance (in bases) between read alignments grouped into the same molecule. Groupings with gaps larger than this threshold will be broken into multiple molecules (defaults to 50000 bp).
+### Example
+```bash
+> LinkStats ... sam-data -r reference/ref.fa -n sample --mi -t 30000 aln/linked-read.cram ...
+```
+Read `aln/linked-read.cram`, decoded with `reference/ref.fa`, set the name to **sample** and set the clustering threshold to 30000 bp.
 
 ## molecule-data
 ```
@@ -127,8 +132,13 @@ Options:
 ```
 Command to save data to CSV file(s), prepended with a given PREFIX_ (can include a relative path e.g. **../dir1/dir2/prefix**).
 ### Options
-`--summ / --no-summ` Save summary QV data (defaults to true). Only possible if at least one `sam-data` command is given. <br />
-`--mol / --no-mol` Save molecule data (defaults to false). Can be re-read by the `molecule-data` command. Only possible if at least one `sam-data` or `molecule-data` command is given. <br />
-`--cov / --no-cov` Save coverage gap data (defaults to false). Can be re-read by the `coverage-data` command. Only possible if at least one `sam-data` or `coverage-data` command is given. <br />
-`--mol-hist / --no-mol-hist` Save molecular-length histogram data (defaults to false). Can be re-read by the `mol-len-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `mol-len-hist-data` command is given. <br />
-`--cov-hist / --no-cov-hist` Save coverage-gap histogram data (defaults to false). Can be re-read by the `cov-gap-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `cov-gap-hist-data` command is given. <br />
+* `--summ / --no-summ` Save summary QV data (defaults to true). Only possible if at least one `sam-data` command is given.
+* `--mol / --no-mol` Save molecule data (defaults to false). Can be re-read by the `molecule-data` command. Only possible if at least one `sam-data` or `molecule-data` command is given.
+* `--cov / --no-cov` Save coverage gap data (defaults to false). Can be re-read by the `coverage-data` command. Only possible if at least one `sam-data` or `coverage-data` command is given.
+* `--mol-hist / --no-mol-hist` Save molecular-length histogram data (defaults to false). Can be re-read by the `mol-len-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `mol-len-hist-data` command is given.
+* `--cov-hist / --no-cov-hist` Save coverage-gap histogram data (defaults to false). Can be re-read by the `cov-gap-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `cov-gap-hist-data` command is given.
+### Example
+```bash
+> LinkStats ... save-csvs --summ --mol --cov --mol-hist --cov-hist csvs/sample ...
+```
+Save all data to the folder `csvs` with the prefix **sample_**.
