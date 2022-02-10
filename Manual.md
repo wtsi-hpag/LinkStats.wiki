@@ -66,4 +66,18 @@ LinkStats ... molecule-data [OPTIONS] FILE
 Options:
   --help  Show help message and exit.
 ```
-Command to read in molecule data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled molecule data (possibly combining with `sam-data`), to re-generate histograms and/or plots. 
+Command to read in molecule data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled molecule data (possibly combining with `sam-data`), to re-generate histograms and/or plots.
+
+## coverage-data
+```
+LinkStats ... coverage-data [OPTIONS] FILE
+
+  Read in coverage gap data from a CSV FILE.
+
+  Use to re-calculate histogram data.
+
+Options:
+  --help  Show help message and exit.
+```
+Command to read in coverage data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled coverage data (possibly combining with `sam-data`), to re-generate histograms and/or plots.
+
