@@ -15,9 +15,9 @@ LinkStats consists of a three-stage pipeline:
 
 # Usage Example
 ```bash
-> LinkStats sam-data sample_reads.cram save-csvs results/csvs/sample save-polts results/plots/sample
+> LinkStats sam-data sample_reads.cram save-csvs results/csvs/sample save-plots results/plots/sample
 ```
-This reads alignment data from the file `sample_reads.cram`, saves summary data to the directory `results/csvs` with the prefix **sample_** and saves histogram plots to the directory `results/plots` with the prefix **sample_**.
+This reads alignment data from the file `sample_reads.cram`, saves summary data to the directory `results/csvs` with the prefix **sample_** and saves histogram plots to the directory `results/plots` with the prefix **sample_**. See [manual](https://github.com/wtsi-hpag/LinkStats/wiki/Manual) for detailed usage instructions.
 
 # Alignment Data Requirments
 Alignment data must be coordinate-sorted SAM data with barcodes as `BX:Z:` tags. Optional, additional barcode grouping can be made by `MI:i` tags. Sample names are taken from `SM:Z:` (preferably) or `RG:Z:` tags if present, or can be set with a command-line option. 
