@@ -20,4 +20,4 @@ LinkStats consists of a three-stage pipeline:
 This reads alignment data from the file `sample_reads.cram`, saves summary data to the directory `results/csvs` with the prefix **sample_** and saves histogram plots to the directory `results/plots` with the prefix **sample_**.
 
 # Alignment Data Requirments
-Alignment data must be coordinate-sorted SAM data with barcodes as `BX:Z:` tags. Optional, additional barcode grouping can be made by `MI:i` tags.  
+Alignment data must be coordinate-sorted SAM data with barcodes as `BX:Z:` tags. Optional, additional barcode grouping can be made by `MI:i` tags. Sample names are taken from `SM:Z:` (preferably) or `RG:Z:` tags if present, or can be set with a command-line option. 
