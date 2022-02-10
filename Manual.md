@@ -48,8 +48,21 @@ Options:
                            grouped to the same molecule.
   --help                   Show help message and exit.
 ```
+Command to read a SAM alignment data source. Data must be coordinate sorted and the alignments must carry barcodes as `BX:Z` tags. The command can be issued multiple times to read multiple sources e.g. `LinkStats ... sam-data [OPTIONS] file1.cram ... sam-data [OPTIONS] file2.bam ...`. Set `-` as the PATH to read from `<stdin>` e.g. `samtools view -u file.cram | LinkStats ... sam-data [OPTIONS] - ...`  
 ### Options
 `-r, --reference` Sets or overrides the path to a FASTA reference for CRAM decoding. <br />
 `-n, --name` Sets the sample name for all data from this PATH. Overrides any names from `SM:Z` or `RG:Z` tags. <br />
 `--mi / --no-mi` Group reads into molecules by `MI:i` as well as `BX:Z` tags (defaults to false). <br />
 `-t, --threshold` Maximum allowed distance (in bases) between read alignments grouped into the same molecule. Groupings with gaps larger than this threshold will be broken into multiple molecules (defaults to 50000 bp).
+
+## molecule-data
+```
+LinkStats ... molecule-data [OPTIONS] FILE
+
+  Read in molecular data from a CSV FILE.
+
+  Use to re-calculate histogram data.
+
+Options:
+  --help  Show help message and exit.
+```
