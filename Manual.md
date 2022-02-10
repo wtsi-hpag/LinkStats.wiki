@@ -81,6 +81,19 @@ Options:
 ```
 Command to read in coverage data from a CSV file (generated with the `save-csvs` command). Use to read in previously compiled coverage data (possibly combining with `sam-data`), to re-generate histograms and/or plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... coverage-data [OPTIONS] file1 ... coverage-data [OPTIONS] file2 ...`
 
+## mol-len-hist-data
+```
+LinkStats ... mol-len-hist-data [OPTIONS] FILE
+
+  Read in molecule length histogram data from a CSV FILE.
+
+  Use to re-generate or create combined plots.
+
+Options:
+  --help  Show help message and exit.
+```
+Command to read in molecular length histogram data from a CSV file (generated with the `save-csvs` command). Use to read in previously processed molecular length histogram data (possibly combining with `sam-data` and/or `molecule-data`), to re-generate plots. The command can be issued multiple times to read in multiple files e.g. `LinkStats ... mol-len-hist-data [OPTIONS] file1 ... mol-len-hist-data [OPTIONS] file2 ...`
+
 ## cov-gap-hist-data
 ```
 LinkStats ... cov-gap-hist-data [OPTIONS] FILE
