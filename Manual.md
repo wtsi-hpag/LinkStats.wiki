@@ -27,3 +27,25 @@ Commands:
 > LinkStats -t 16 -m 5 -m 10 COMMAND1 [ARGS]... [COMMAND2 [ARGS]...] ...
 ```
 Uses 16 threads and sets two definitions for the minimum reads per molecule: 5 or 10.
+
+# Commands
+## sam-data
+```
+LinkStats ... sam-data [OPTIONS] PATH
+ 
+  Read SAM/BAM/CRAM data from PATH.
+
+  Creates summary and molecular data-sets for each sample-name (SM:Z tag or RG:Z SAM tag).
+
+  Alignments must have BX:Z (barcode) SAM tags.
+
+Options:
+  -r, --reference PATH     FASTA reference for CRAM decoding.
+  -n, --name TEXT          Sample name, overrides name from SM or RG tags.
+  --mi / --no-mi           Group by MI:I as well as BX:Z SAM tags.
+                           Default=False.
+  -t, --threshold INTEGER  Maximum allowed separation between alignments
+                           grouped to the same molecule.
+  --help                   Show help message and exit.
+```
+### Options
