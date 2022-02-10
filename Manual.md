@@ -130,4 +130,5 @@ Command to save data to CSV file(s), prepended with a given PREFIX_ (can include
 `--summ / --no-summ` Save summary QV data (defaults to true). Only possible if at least one `sam-data` command is given. <br />
 `--mol / --no-mol` Save molecule data (defaults to false). Can be re-read by the `molecule-data` command. Only possible if at least one `sam-data` or `molecule-data` command is given. <br />
 `--cov / --no-cov` Save coverage gap data (defaults to false). Can be re-read by the `coverage-data` command. Only possible if at least one `sam-data` or `coverage-data` command is given. <br />
- 
+`--mol-hist / --no-mol-hist` Save molecular-length histogram data (defaults to false). Can be re-read by the `mol-len-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `mol-len-hist-data` command is given. <br />
+`--cov-hist / --no-cov-hist` Save coverage-gap histogram data (defaults to false). Can be re-read by the `cov-gap-hist-data` command. Only possible if at least one `sam-data`, `molecule-data` or `cov-gap-hist-data` command is given. <br />
