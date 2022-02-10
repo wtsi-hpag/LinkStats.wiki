@@ -142,3 +142,14 @@ Command to save data to CSV file(s), prepended with a given PREFIX_ (can include
 > LinkStats ... save-csvs --summ --mol --cov --mol-hist --cov-hist csvs/sample ...
 ```
 Save all data to the folder `csvs` with the prefix **sample_**.
+
+## save-plots
+```
+LinkStats ... save-plots [OPTIONS] PREFIX
+
+  Generates plots from any histogram data and saves them at PREFIX_.
+
+Options:
+  --help  Show help message and exit.
+```
+Generates and saves histogram plots to PNG files, prepended with a given PREFIX_ (can include a relative path e.g. **../dir1/dir2/prefix**). 
