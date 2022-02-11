@@ -42,3 +42,10 @@ Sample Name |Reference |Gap Length|
 sample_1 |SUPER_2 |492|
 sample_1 |SUPER_2 |503|
 sample_1 |SUPER_2 |85|
+
+## Molecule Length Histogram Data
+PDF |CDF |Molecule Length |Sample Name |Min No. Reads|
+--- | --- | --- | --- | ---|
+9.367449744132983e-06 |1.3014845860860104e-05 |96.0 |sample_1 |1|
+0.0012569059966509256 |0.0017593212851612847 |109.5 |sample_1 |1|
+0.0010904307120362616 |0.0032743320967205856 |110.5 |sample_1 |1|
