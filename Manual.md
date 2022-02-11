@@ -152,4 +152,16 @@ LinkStats ... save-plots [OPTIONS] PREFIX
 Options:
   --help  Show help message and exit.
 ```
-Generates and saves histogram plots to PNG files, prepended with a given PREFIX_ (can include a relative path e.g. **../dir1/dir2/prefix**). 
+Generates and saves histogram plots to PNG files, prepended with a given PREFIX_ (can include a relative path e.g. **../dir1/dir2/prefix**).
+
+# Typical Usage Patterns
+
+## Merge Molecule / Coverage Data
+```bash
+> LinkStats sam-data sample_1.cram save-csvs --mol --cov sample_1
+> LinkStats sam-data sample_2.cram save-csvs --mol --cov sample_2
+> LinkStats sam-data sample_3.cram save-csvs --mol --cov sample_3
+```
+```bash
+> LinkStats molecule-data sample_1_molecular_data.csv.bz2 molecule-data sample_2_molecular_data.csv.bz2 molecule-data sample_3_molecular_data.csv.bz2 coverage-data sample_1_coverage_data.csv.bz2 coverage-data sample_2_coverage_data.csv.bz2 coverage-data sample_3_coverage_data.csv.bz2 save-csvs --no-summ --mol-hist --cov-hist all_samples save-plots all_samples
+```
