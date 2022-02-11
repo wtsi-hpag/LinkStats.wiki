@@ -56,3 +56,7 @@ PDF |CDF |Coverage Gap Length |Sample Name|
 0.014091511936339523 |0.01579554609844439 |1.5 |sample_1|
 0.011836098945160693 |0.029062940495769775 |2.5 |sample_1|
 0.011832243538338165 |0.04232601326625564 |3.5 |sample_1|
+
+## Molecule Length PDFs
+![image](https://user-images.githubusercontent.com/30314401/153584442-f1a2ee8e-8c26-4913-a3dc-f96205ea3fa8.png)
+![image](https://user-images.githubusercontent.com/30314401/153584505-698a0cac-5183-43f5-bfb6-80108fc927dc.png)
