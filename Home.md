@@ -60,3 +60,13 @@ PDF |CDF |Coverage Gap Length |Sample Name|
 ## Molecule Length PDFs
 ![image](https://user-images.githubusercontent.com/30314401/153584442-f1a2ee8e-8c26-4913-a3dc-f96205ea3fa8.png)
 ![image](https://user-images.githubusercontent.com/30314401/153584505-698a0cac-5183-43f5-bfb6-80108fc927dc.png)
+
+## Molecule Length CDFs
+![image](https://user-images.githubusercontent.com/30314401/153584613-11f97084-0376-419b-8c99-ad652ba9ad6a.png)
+![image](https://user-images.githubusercontent.com/30314401/153584641-735f9522-a15f-4e0b-876e-fa67add5af42.png)
+
+## Coverage Gap PDFs
+![image](https://user-images.githubusercontent.com/30314401/153584769-c7f0c135-9a3d-483e-8cda-66162334ae79.png)
+
+## Coverage Gap CDFs
+![image](https://user-images.githubusercontent.com/30314401/153584815-a1adb011-99a3-4646-8af6-0b27c569afde.png)
